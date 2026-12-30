@@ -8,6 +8,7 @@ import android.os.Handler;
 import android.os.Looper;
 import android.view.View;
 import android.widget.ImageView;
+import android.widget.FrameLayout;
 
 public class WelcomeActivity extends Activity {
 
@@ -38,13 +39,25 @@ public class WelcomeActivity extends Activity {
             View.SYSTEM_UI_FLAG_LAYOUT_STABLE
         );
 
+        FrameLayout layout = new FrameLayout(this);
+        layout.setBackgroundColor(0xFF000000);
+
         ImageView splash = new ImageView(this);
         splash.setImageResource(R.drawable.ramsar_welcome);
-        splash.setScaleType(ImageView.ScaleType.CENTER_CROP);
-        splash.setBackgroundColor(0xFF000000);
+        splash.setScaleType(ImageView.ScaleType.FIT_CENTER);
+        splash.setAdjustViewBounds(true);
         splash.setContentDescription("Welcome to Ramsar City");
 
-        setContentView(splash);
+        int width = (int) (getResources().getDisplayMetrics().widthPixels * 0.70f);
+        int height = (int) (getResources().getDisplayMetrics().heightPixels * 0.35f);
+
+        FrameLayout.LayoutParams params =
+            new FrameLayout.LayoutParams(width, height);
+        params.gravity = android.view.Gravity.CENTER;
+
+        layout.addView(splash, params);
+
+        setContentView(layout);
 
         handler.postDelayed(openMain, 2500);
     }
