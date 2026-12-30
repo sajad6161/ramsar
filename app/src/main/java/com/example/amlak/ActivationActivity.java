@@ -81,7 +81,7 @@ public class ActivationActivity extends Activity {
         LinearLayout.LayoutParams fieldParams =
                 new LinearLayout.LayoutParams(
                         ViewGroup.LayoutParams.MATCH_PARENT, 60);
-        fieldParams.setMargins(-16, 8, -16, 12);
+        fieldParams.setMargins(-32, 8, -32, 12);
         root.addView(phone, fieldParams);
 
         EditText code = new EditText(this);
@@ -99,7 +99,7 @@ public class ActivationActivity extends Activity {
         LinearLayout.LayoutParams codeParams =
                 new LinearLayout.LayoutParams(
                         ViewGroup.LayoutParams.MATCH_PARENT, 60);
-        codeParams.setMargins(-16, 8, -16, 22);
+        codeParams.setMargins(-32, 8, -32, 22);
         root.addView(code, codeParams);
 
         Button activate = new Button(this);
@@ -114,7 +114,7 @@ public class ActivationActivity extends Activity {
         LinearLayout.LayoutParams buttonParams =
                 new LinearLayout.LayoutParams(
                         ViewGroup.LayoutParams.MATCH_PARENT, 58);
-        buttonParams.setMargins(-16, 0, -16, 0);
+        buttonParams.setMargins(-32, 0, -32, 0);
         root.addView(activate, buttonParams);
 
         setContentView(root);
