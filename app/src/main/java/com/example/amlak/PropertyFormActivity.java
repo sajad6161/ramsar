@@ -16,6 +16,7 @@ import java.io.FileOutputStream;
 import java.util.ArrayList;
 
 public class PropertyFormActivity extends Activity {
+
     EditText title,address,price,area,rooms,phone,notes;
     Spinner type, documentType, usageType, streetStatus, waterStatus, electricityStatus, gasStatus;
     TextView photoLabel;
@@ -62,7 +63,6 @@ public class PropertyFormActivity extends Activity {
         }));
         styleSpinner(type);
 
-        // دریافت دسته انتخاب‌شده از صفحه اصلی
         String initialType=getIntent().getStringExtra("type");
 
         if(initialType!=null) {
@@ -109,6 +109,7 @@ public class PropertyFormActivity extends Activity {
 
         photoLabel=new TextView(this);
         photoLabel.setText("هنوز عکسی انتخاب نشده است");
+        photoLabel.setTextColor(0xFFFFFFFF);
         photoLabel.setPadding(0,10,0,12);
         root.addView(photoLabel);
 
@@ -124,19 +125,28 @@ public class PropertyFormActivity extends Activity {
     EditText field(LinearLayout p,String h) {
         EditText e=new EditText(this);
         e.setHint(h);
-        e.setTextColor(0xFF222222);
-        e.setHintTextColor(0xFF777777);
+
+        // رنگ نوشته سفید
+        e.setTextColor(0xFFFFFFFF);
+
+        // رنگ متن راهنما خاکستری روشن
+        e.setHintTextColor(0xFFBDBDBD);
+
         e.setTextSize(15);
         e.setPadding(16,14,16,14);
         e.setMinHeight(dp(56));
         e.setBackground(roundField());
         e.setElevation(dp(1));
+
         if(h.contains("توضیحات")) {
             e.setMinHeight(dp(150));
             e.setSingleLine(false);
             e.setGravity(android.view.Gravity.TOP|android.view.Gravity.RIGHT);
-            e.setInputType(android.text.InputType.TYPE_CLASS_TEXT|android.text.InputType.TYPE_TEXT_FLAG_MULTI_LINE|android.text.InputType.TYPE_TEXT_FLAG_CAP_SENTENCES);
+            e.setInputType(android.text.InputType.TYPE_CLASS_TEXT|
+                android.text.InputType.TYPE_TEXT_FLAG_MULTI_LINE|
+                android.text.InputType.TYPE_TEXT_FLAG_CAP_SENTENCES);
         }
+
         p.addView(e,new LinearLayout.LayoutParams(-1,-2));
         return e;
     }
@@ -148,54 +158,73 @@ public class PropertyFormActivity extends Activity {
         label.setTextSize(14);
         label.setPadding(4,12,4,4);
         parent.addView(label);
+
         Spinner spinner=new Spinner(this);
         spinner.setAdapter(spinnerAdapter(values));
         styleSpinner(spinner);
-        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(-1,dp(58));
+
+        LinearLayout.LayoutParams params =
+            new LinearLayout.LayoutParams(-1,dp(58));
         params.setMargins(0,0,0,dp(5));
         parent.addView(spinner,params);
         return spinner;
     }
 
-
     ArrayAdapter<String> spinnerAdapter(String[] values) {
-        return new ArrayAdapter<String>(this, android.R.layout.simple_spinner_dropdown_item, values) {
-            @Override public View getView(int position, View convertView, android.view.ViewGroup parent) {
-                TextView view = (TextView) super.getView(position, convertView, parent);
+        return new ArrayAdapter<String>(this,
+            android.R.layout.simple_spinner_dropdown_item, values) {
+
+            @Override
+            public View getView(int position, View convertView,
+                                android.view.ViewGroup parent) {
+                TextView view=(TextView)super.getView(position,convertView,parent);
                 view.setTextColor(0xFFF4E8CF);
                 view.setTextSize(15);
-                view.setGravity(android.view.Gravity.CENTER_VERTICAL | android.view.Gravity.RIGHT);
-                view.setPadding(dp(14), dp(8), dp(14), dp(8));
+                view.setGravity(android.view.Gravity.CENTER_VERTICAL |
+                    android.view.Gravity.RIGHT);
+                view.setPadding(dp(14),dp(8),dp(14),dp(8));
                 return view;
             }
-            @Override public View getDropDownView(int position, View convertView, android.view.ViewGroup parent) {
-                TextView view = (TextView) super.getDropDownView(position, convertView, parent);
+
+            @Override
+            public View getDropDownView(int position, View convertView,
+                                        android.view.ViewGroup parent) {
+                TextView view=(TextView)super.getDropDownView(position,convertView,parent);
                 view.setTextColor(0xFF29231A);
                 view.setTextSize(15);
-                view.setGravity(android.view.Gravity.CENTER_VERTICAL | android.view.Gravity.RIGHT);
-                view.setPadding(dp(16), dp(13), dp(16), dp(13));
-                view.setBackgroundColor(position % 2 == 0 ? 0xFFFFFBF3 : 0xFFF2EBDD);
+                view.setGravity(android.view.Gravity.CENTER_VERTICAL |
+                    android.view.Gravity.RIGHT);
+                view.setPadding(dp(16),dp(13),dp(16),dp(13));
+                view.setBackgroundColor(position%2==0 ?
+                    0xFFFFFBF3 : 0xFFF2EBDD);
                 return view;
             }
         };
     }
 
     void styleSpinner(Spinner spinner) {
-        android.graphics.drawable.GradientDrawable bg = new android.graphics.drawable.GradientDrawable();
+        android.graphics.drawable.GradientDrawable bg =
+            new android.graphics.drawable.GradientDrawable();
         bg.setColor(0xFF24282D);
         bg.setCornerRadius(dp(13));
-        bg.setStroke(dp(2), 0xFFD6AD61);
+        bg.setStroke(dp(2),0xFFD6AD61);
         spinner.setBackground(bg);
-        spinner.setPopupBackgroundDrawable(new android.graphics.drawable.ColorDrawable(0xFFFFFBF3));
-        spinner.setPadding(dp(8), dp(4), dp(8), dp(4));
+        spinner.setPopupBackgroundDrawable(
+            new android.graphics.drawable.ColorDrawable(0xFFFFFBF3));
+        spinner.setPadding(dp(8),dp(4),dp(8),dp(4));
         spinner.setElevation(dp(2));
     }
 
-    int dp(int v){ return (int)(v*getResources().getDisplayMetrics().density+.5f); }
+    int dp(int v) {
+        return (int)(v*getResources().getDisplayMetrics().density+.5f);
+    }
 
     android.graphics.drawable.GradientDrawable roundField() {
-        android.graphics.drawable.GradientDrawable d=new android.graphics.drawable.GradientDrawable();
-        d.setColor(0xFF171717); d.setCornerRadius(dp(12)); d.setStroke(dp(1),0xFFC7A35B);
+        android.graphics.drawable.GradientDrawable d =
+            new android.graphics.drawable.GradientDrawable();
+        d.setColor(0xFF171717);
+        d.setCornerRadius(dp(12));
+        d.setStroke(dp(1),0xFFC7A35B);
         return d;
     }
 
@@ -204,13 +233,18 @@ public class PropertyFormActivity extends Activity {
         b.setText(s);
         b.setAllCaps(false);
         b.setTextColor(0xFF080808);
-        b.setBackgroundTintList(android.content.res.ColorStateList.valueOf(0xFFC7A35B));
+        b.setBackgroundTintList(
+            android.content.res.ColorStateList.valueOf(0xFFC7A35B));
         b.setPadding(8,10,8,10);
         return b;
     }
 
     void setChoice(Spinner spinner,String value) {
-        for(int i=0;i<spinner.getCount();i++) if(spinner.getItemAtPosition(i).toString().equals(value)){spinner.setSelection(i);return;}
+        for(int i=0;i<spinner.getCount();i++)
+            if(spinner.getItemAtPosition(i).toString().equals(value)) {
+                spinner.setSelection(i);
+                return;
+            }
     }
 
     void load() {
@@ -228,6 +262,7 @@ public class PropertyFormActivity extends Activity {
         rooms.setText(o.optString("rooms"));
         phone.setText(o.optString("phone"));
         notes.setText(o.optString("notes"));
+
         setChoice(documentType,o.optString("documentType","-"));
         setChoice(usageType,o.optString("usageType","-"));
         setChoice(streetStatus,o.optString("streetStatus","-"));
@@ -300,7 +335,8 @@ public class PropertyFormActivity extends Activity {
                     updatePhotoLabel();
 
                 } catch(Exception e) {
-                    Toast.makeText(this,"ذخیره عکس دوربین ناموفق بود",Toast.LENGTH_SHORT).show();
+                    Toast.makeText(this,"ذخیره عکس دوربین ناموفق بود",
+                        Toast.LENGTH_SHORT).show();
                 }
             }
         }
@@ -324,7 +360,8 @@ public class PropertyFormActivity extends Activity {
         String p=price.getText().toString().trim();
 
         if(t.isEmpty()||a.isEmpty()||p.isEmpty()) {
-            Toast.makeText(this,"عنوان، آدرس و قیمت الزامی است",Toast.LENGTH_SHORT).show();
+            Toast.makeText(this,"عنوان، آدرس و قیمت الزامی است",
+                Toast.LENGTH_SHORT).show();
             return;
         }
 
@@ -357,7 +394,8 @@ public class PropertyFormActivity extends Activity {
             o.put("updated",System.currentTimeMillis());
 
         } catch(Exception e) {
-            Toast.makeText(this,"خطا در ساخت اطلاعات",Toast.LENGTH_SHORT).show();
+            Toast.makeText(this,"خطا در ساخت اطلاعات",
+                Toast.LENGTH_SHORT).show();
             return;
         }
 
